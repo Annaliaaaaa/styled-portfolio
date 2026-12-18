@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+    <title>Annalia Rivera | Art Deco Web Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Bebas+Neue&family=Montserrat:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== Art Deco Reset & Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --dark: #1a1a1a;
+            --light: #f8f8f8;
+            --accent: #ff6b6b;
+            --bronze: #cd7f32;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Art Deco Background Elements */
+        .art-deco-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 15% 25%, rgba(212, 175, 55, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 85% 75%, rgba(212, 175, 55, 0.1) 0%, transparent 25%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .sunburst {
+            position: absolute;
+            top: -250px;
+            right: -250px;
+            width: 700px;
+            height: 700px;
+            background: conic-gradient(from 0deg at 50% 50%,
+                    transparent 0deg,
+                    var(--gold) 10deg,
+                    transparent 20deg,
+                    var(--gold) 30deg,
+                    transparent 40deg,
+                    var(--gold) 50deg,
+                    transparent 60deg,
+                    var(--gold) 70deg,
+                    transparent 80deg);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .chevron {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background:
+                repeating-linear-gradient(45deg,
+                    var(--gold),
+                    var(--gold) 10px,
+                    var(--dark) 10px,
+                    var(--dark) 20px),
+                repeating-linear-gradient(-45deg,
+                    var(--gold),
+                    var(--gold) 10px,
+                    var(--dark) 10px,
+                    var(--dark) 20px);
+            z-index: -1;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== General Section Styles ===== */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        h1 {
+            font-size: 4rem;
+            text-align: center;
+            letter-spacing: 4px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section-tagline {
+            text-align: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* ===== About Section ===== */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .avatar {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .avatar img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--gold);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar img:hover {
+            transform: scale(1.05);
+        }
+
+        .bio {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .bio h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== Projects Section ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-top: 5px solid var(--gold);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .project-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-links a {
+            flex: 1;
+            text-align: center;
+            padding: 0.7rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .project-links .live {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+
+        .project-links .code {
+            background-color: var(--dark);
+            color: var(--light);
+        }
+
+        .project-links a:hover {
+            opacity: 0.9;
+            transform: translateY(-3px);
+        }
+
+        /* ===== JavaScript Showcase ===== */
+        .js-showcase {
+            background: linear-gradient(145deg, var(--dark), #2a2a2a);
+            color: var(--light);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .js-showcase h2 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .js-showcase h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .js-demo {
+            margin: 2.5rem auto;
+            max-width: 500px;
+            background-color: #333;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== Contact Section ===== */
+        .contact-content {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .contact-item h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-item a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--gold);
+            border-radius: 50px;
+            margin-top: 1rem;
+        }
+
+        .contact-item a:hover {
+            color: var(--dark);
+            background-color: var(--bronze);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        footer p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-tagline {
+                font-size: 1.8rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .avatar {
+                order: -1;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="art-deco-bg"></div>
+    <div class="sunburst"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Annalia Rivera</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#javascript">JavaScript</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section>
+        <h1>ART DECO PORTFOLIO</h1>
+        <p style="text-align: center; font-style: italic; margin-top: -1rem; margin-bottom: 3rem;">Where Design Meets
+            the Golden Age of the Web</p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="section-tagline">
+            A WEB DESIGNER BLENDING GEOMETRY, LUXURY, AND CODE
+        </div>
+        <div class="about-content">
+            <div class="avatar">
+                <!-- Replace with your photo or an illustrated avatar -->
+                <img src="img/unnamed (1).jpg" alt="Jane Doe Avatar">
+                <p
+                    style="margin-top: 1rem; font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase;">
+                    Digital Artisan</p>
+            </div>
+            <div class="bio">
+                <h3>BIO</h3>
+                <p>I’m Annalia, a WebDesign student with a love for coding. I have experience with HTML, CSS, and JavaScript. I most enjoy add styles to my
+                    projects to make them look aestheticly pleasing! </p>
+                <div class="skills-list">
+                    <span class="skill">HTML</span>
+                    <span class="skill">CSS</span>
+                    <span class="skill">JAVASCRIPT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>My Projects</h2>
+      
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=Art+Deco+Gallery" alt="Art Deco Gallery Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">ART DECO GALLERY</h3>
+                    <p class="project-description">A responsive gallery showcasing the elegance of Art Deco design.
+                        Built with HTML, CSS, and JavaScript, this project highlights my love for geometric patterns and
+                        bold typography.</p>
+                    <p class="project-description">I learned how to structure content semantically, optimize images for
+                        the web, and create smooth transitions using CSS keyframes.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=Budget+Tracker" alt="Budget Tracker Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">BUDGET TRACKER</h3>
+                    <p class="project-description">A personal finance app that helps users track expenses and visualize
+                        spending habits. Built with vanilla JavaScript and local storage.</p>
+                    <p class="project-description">This project taught me how to manage state, work with APIs, and
+                        create interactive charts using Chart.js.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=Recipe+Finder" alt="Recipe Finder Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">RECIPE FINDER</h3>
+                    <p class="project-description">A web app that allows users to search for recipes based on
+                        ingredients. Uses the Edamam API for real-time data.</p>
+                    <p class="project-description">I improved my skills in working with external APIs, handling
+                        asynchronous JavaScript, and creating dynamic, responsive layouts.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=Portfolio+Template" alt="Portfolio Template Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">MODERN PORTFOLIO TEMPLATE</h3>
+                    <p class="project-description">A sleek, responsive portfolio template inspired by Art Deco design
+                        principles. Fully customizable and easy to adapt.</p>
+                    <p class="project-description">This project helped me understand design systems, CSS Grid, and the
+                        importance of accessibility in web design.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=Weather+App" alt="Weather App Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">WEATHER DASHBOARD</h3>
+                    <p class="project-description">A weather app that provides real-time weather updates and forecasts.
+                        Uses the OpenWeatherMap API.</p>
+                    <p class="project-description">I learned how to work with geolocation, parse JSON data, and create
+                        dynamic content based on API responses.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card">
+                <img src="https://via.placeholder.com/380x220?text=To-Do+App" alt="To-Do App Project"
+                    class="project-image">
+                <div class="project-info">
+                    <h3 class="project-title">TO-DO APP</h3>
+                    <p class="project-description">A minimalist to-do app with drag-and-drop functionality. Built with
+                        vanilla JavaScript and local storage.</p>
+                    <p class="project-description">This project reinforced my understanding of DOM manipulation, event
+                        handling, and user interaction patterns.</p>
+                    <div class="project-links">
+                        <a href="#" class="live">Live Demo</a>
+                        <a href="#" class="code">View Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Showcase -->
+    <section id="javascript">
+        <h2>JavaScript Showcase</h2>
+        <div class="section-tagline">
+            INTERACTIVE ART DECO DEMOS
+        </div>
+        <div class="js-showcase">
+            <h3>ART DECO CLOCK</h3>
+            <p>Hover over the clock face to see the time in a stylish Art Deco format.</p>
+            <div class="js-demo" id="clock-demo">
+                <canvas id="artDecoClock" width="300" height="300"></canvas>
+            </div>
+            <p>This demo uses the HTML5 Canvas API to create a dynamic, Art Deco-inspired clock. JavaScript handles the
+                real-time updates, while CSS ensures the design stays true to the era.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="section-tagline">
+            LET'S CREATE SOMETHING MAGNIFICENT TOGETHER
+        </div>
+        <div class="contact-content">
+            <div class="contact-item">
+                <h3>📧 EMAIL</h3>
+                <a href="mailto:jane.d@example.edu">jane.d@example.edu</a>
+            </div>
+            <div class="contact-item">
+                <h3>🐙 GITHUB</h3>
+                <a href="https://github.com/janed" target="_blank">github.com/janed</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#javascript">JavaScript</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <p>© 2026 JANE D. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- Art Deco Chevron -->
+    <div class="chevron"></div>
+
+    <!-- JavaScript for the Clock Demo -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const canvas = document.getElementById('artDecoClock');
+            const ctx = canvas.getContext('2d');
+
+            function drawClock() {
+                const now = new Date();
+                const hours = now.getHours() % 12;
+                const minutes = now.getMinutes();
+                const seconds = now.getSeconds();
+
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Draw Art Deco background
+                ctx.fillStyle = '#1a1a1a';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // Draw gold border
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = 12;
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2, canvas.width / 2 - 6, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Draw hour markers
+                ctx.strokeStyle = '#d4af37';
+                ctx.lineWidth = 5;
+                for (let i = 0; i < 12; i++) {
+                    const angle = (i * Math.PI) / 6 - Math.PI / 2;
+                    const x1 = canvas.width / 2 + Math.cos(angle) * (canvas.width / 2 - 35);
+                    const y1 = canvas.height / 2 + Math.sin(angle) * (canvas.height / 2 - 35);
+                    const x2 = canvas.width / 2 + Math.cos(angle) * (canvas.width / 2 - 12);
+                    const y2 = canvas.height / 2 + Math.sin(angle) * (canvas.height / 2 - 12);
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.stroke();
+                }
+
+                // Draw hour, minute, and second hands
+                const hourAngle = (hours * Math.PI) / 6 - Math.PI / 2 + (minutes * Math.PI) / (6 * 60);
+                const minuteAngle = (minutes * Math.PI) / 30 - Math.PI / 2;
+                const secondAngle = (seconds * Math.PI) / 30 - Math.PI / 2;
+
+                // Hour hand
+                drawHand(ctx, canvas.width / 2, canvas.height / 2, hourAngle, canvas.width / 8, '#d4af37', 10);
+                // Minute hand
+                drawHand(ctx, canvas.width / 2, canvas.height / 2, minuteAngle, canvas.width / 6, '#ff6b6b', 7);
+                // Second hand
+                drawHand(ctx, canvas.width / 2, canvas.height / 2, secondAngle, canvas.width / 5, '#ffffff', 4);
+
+                // Draw center dot
+                ctx.fillStyle = '#d4af37';
+                ctx.beginPath();
+                ctx.arc(canvas.width / 2, canvas.height / 2, 10, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            function drawHand(ctx, centerX, centerY, angle, length, color, lineWidth) {
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(
+                    centerX + Math.cos(angle) * length,
+                    centerY + Math.sin(angle) * length
+                );
+                ctx.stroke();
+            }
+
+            // Update clock every second
+            setInterval(drawClock, 1000);
+
+            // Initial draw
+            drawClock();
+        });
+    </script>
+</body>
+
+</html>
